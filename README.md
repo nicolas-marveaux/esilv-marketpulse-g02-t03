@@ -1,4 +1,79 @@
 # ESILV MarketPulse
+## Livraison équipe G02-T03
+
+### Résultat
+
+MarketPulse compare **AAPL (Apple Inc.)** à son benchmark, le **S&P 500**, sur la même période et aux mêmes dates :
+
+- rendement simple de l'instrument et du benchmark sur la période (en %) ;
+- performance relative = rendement instrument − rendement benchmark (en points de pourcentage) ;
+- séries en base 100 (premier point commun = 100).
+
+Exécution de référence (mode `APPROVED_SAMPLE`, 1 mois, quotidien, 21 dates communes) :
+
+| Indicateur | Valeur |
+|---|---|
+| Rendement AAPL | +6.48 % |
+| Rendement S&P 500 | +2.15 % |
+| Performance relative | +4.33 pts |
+
+Le CLI et le dashboard Dash affichent le même dictionnaire produit par `build_market_snapshot()` : aucune nouvelle acquisition ni aucun recalcul financier dans Dash.
+
+### Installation
+
+Version testée : Python 3.14.2.
+
+```bash
+git clone https://github.com/nicolas-marveaux/esilv-marketpulse-g02-t03.git
+cd esilv-marketpulse-g02-t03
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Dépendances directes (`requirements.txt`) : `dash`, `plotly`, `yfinance`.
+
+### Commandes
+
+```bash
+python src/main.py
+python src/dashboard.py
+```
+
+Dashboard : http://127.0.0.1:8050 en local, ou port 8050 transféré dans Codespaces. Arrêt du serveur : `Ctrl+C`.
+
+### Modes Bloomberg
+
+- **APPROVED_SAMPLE** : mode utilisé par l'application, à partir des données d'échantillon autorisées de `data/sample/`. C'est le chemin reproductible du projet.
+- **LIVE** : non implémenté. `fetch_bloomberg_prices(..., mode="LIVE")` lève `NotImplementedError`. Aucune connexion LIVE n'est simulée.
+- Accès au Terminal testé par Kelyan Louvet via Splashtop (instruments `AAPL US Equity` et `SPX Index`). Une session Terminal ouverte sur un poste distant ne rend pas l'API Python `blpapi` accessible depuis Codespaces.
+
+### Validations
+
+```bash
+python tests/test_snapshot.py
+python tests/test_consistency.py
+```
+
+- `test_snapshot.py` : refuse une comparaison avec 0 ou 1 date commune (`ValueError`) et accepte 2 dates communes.
+- `test_consistency.py` : vérifie sur un seul snapshot que les deux séries ont les mêmes dates, que chaque série base 100 commence à 100, que la performance relative égale la différence des rendements (avec tolérance) et que la figure Plotly reprend exactement les valeurs du snapshot.
+
+### Contributions
+
+| PR | Contenu | Auteur |
+|---|---|---|
+| #5 | Provider Yahoo Finance | Nicolas Marveaux |
+| #6 | Module analytics | Baptiste Palasi |
+| #9 | Provider Bloomberg (APPROVED_SAMPLE) | Kelyan Louvet |
+| #10 | Mapping des champs Bloomberg | Nicolas Marveaux |
+| #11 | Snapshot et CLI | Kelyan Louvet |
+| #12 | Dashboard Dash | Nicolas Marveaux |
+| #13 | Release : dépendances, test de cohérence, README | Baptiste Palasi |
+
+### Limites
+
+- Pas de connexion Bloomberg LIVE.
+- Bonus Plotly/Dash du TD11 (infobulles, sélecteur de dates, tableau, export CSV) non réalisés.
 
 <p align="center">
   <img
