@@ -1,6 +1,4 @@
 # ESILV MarketPulse
-
-
 ## Livraison équipe G02-T03
 
 ### Résultat
@@ -48,7 +46,7 @@ Dashboard : http://127.0.0.1:8050 en local, ou port 8050 transféré dans Codesp
 
 - **APPROVED_SAMPLE** : mode utilisé par l'application, à partir des données d'échantillon autorisées de `data/sample/`. C'est le chemin reproductible du projet.
 - **LIVE** : non implémenté. `fetch_bloomberg_prices(..., mode="LIVE")` lève `NotImplementedError`. Aucune connexion LIVE n'est simulée.
-- Accès au Terminal testé par Kelyan Louvet via Splashtop (instruments `AAPL US Equity` et `SPX Index`). [À compléter avec Kelyan : accès obtenu ou non, données consultées.] Une session Terminal ouverte sur un poste distant ne rend pas l'API Python `blpapi` accessible depuis Codespaces.
+- Accès au Terminal testé par Kelyan Louvet via Splashtop (instruments `AAPL US Equity` et `SPX Index`). Une session Terminal ouverte sur un poste distant ne rend pas l'API Python `blpapi` accessible depuis Codespaces.
 
 ### Validations
 
