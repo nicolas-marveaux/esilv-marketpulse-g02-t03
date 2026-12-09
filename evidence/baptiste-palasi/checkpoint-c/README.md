@@ -1,7 +1,7 @@
 # Checkpoint C — BaptistePalasi
 
 - Rôle : Intégration et release (membres 3 et 4)
-- Auteur de la PR #13 (dépendances, test de cohérence, README), relue par zentail0212 et fusionnée : https://github.com/nicolas-marveaux/esilv-marketpulse-g02-t03/pull/13
+- Auteur de la PR #13 (dépendances, test de cohérence, README), relue par nicolas et fusionnée : https://github.com/nicolas-marveaux/esilv-marketpulse-g02-t03/pull/13
 - Statut : COMPLETE (mode APPROVED_SAMPLE, LIVE non implémenté)
 
 ## Preuves
